@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "total": 400,
+  "count": 2,
+  "entries": [
+    {
+      "t": "2026-12-04T16:02:31.2666141+08:00",
+      "uid": "pa_000000000000000000000001",
+      "nickname": "豆包工作 workspace-example",
+      "source": "checkin",
+      "credit": 200
+    },
+    {
+      "t": "2026-12-03T21:25:53.3761931+08:00",
+      "uid": "pa_000000000000000000000001",
+      "nickname": "新平台账号",
+      "source": "checkin",
+      "credit": 200
+    }
+  ],
+  "bySource": [
+    {
+      "key": "checkin",
+      "credit": 400,
+      "count": 2
+    }
+  ],
+  "byAccount": [
+    {
+      "key": "pa_000000000000000000000001",
+      "nickname": "豆包工作 workspace-example",
+      "credit": 400,
+      "count": 2
+    }
+  ]
+}

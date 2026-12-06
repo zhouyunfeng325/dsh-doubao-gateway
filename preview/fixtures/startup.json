@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "state": {
+    "key": "1.16.0@2026-12-05T17:41",
+    "reason": "start",
+    "at": "2026-12-05T17:41:30.825Z",
+    "finishedAt": "2026-12-05T17:41:33.387Z",
+    "ms": 2562,
+    "attempts": 1,
+    "verified": true,
+    "summary": {
+      "total": 2,
+      "confirmed": 0,
+      "pending": 0,
+      "completed": 1,
+      "failed": 0
+    },
+    "rows": [
+      {
+        "id": "pa_000000000000000000000002",
+        "name": "示例账号一 138******00",
+        "ok": true,
+        "checkedInToday": false,
+        "claimed": false,
+        "pending": false,
+        "completed": true,
+        "continuousDays": 0,
+        "totalDays": 32,
+        "reward": 200,
+        "lastCheckinDate": "2026-12-04",
+        "message": "累计签到已达 30 天活动上限，本活动不再发放",
+        "error": ""
+      },
+      {
+        "id": "pa_000000000000000000000001",
+        "name": "示例账号二 139******00",
+        "ok": true,
+        "checkedInToday": false,
+        "claimed": true,
+        "pending": false,
+        "completed": false,
+        "continuousDays": 0,
+        "totalDays": 3,
+        "reward": 200,
+        "lastCheckinDate": "2026-12-04",
+        "message": "上游拒绝领取（biz_error 3 领取结果确认中，请稍后重试），下个重试窗口自动再试",
+        "error": ""
+      }
+    ],
+    "note": "全部号今日已签到",
+    "debug": {
+      "started": true,
+      "ticks": 1737,
+      "lastTickAt": "2026-12-05T19:06:45.313Z",
+      "lastKey": "1.16.0@2026-12-05T17:41",
+      "lastError": "",
+      "statePath": "<DSH_HOME>\\doubao-gateway-startup-checkin.json"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "dsh-doubao-gateway",
+  "version": "0.2.0",
+  "description": "把豆包工作网关（DoubaoWork2API，127.0.0.1:7865）搬进 DSH：设置分区里的控制卡 + 原面板 iframe + 九页签原生视图 + 右栏三页 + 对话页状态药丸，附带账本制签到。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "build-client.mjs",
+    "lib/",
+    "src/",
+    "cordis.patch.yml",
+    "README.md",
+    "docs/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings-general"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "author": "zhouyunfeng325",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouyunfeng325/dsh-doubao-gateway.git"
+  },
+  "homepage": "https://github.com/zhouyunfeng325/dsh-doubao-gateway#readme",
+  "bugs": {
+    "url": "https://github.com/zhouyunfeng325/dsh-doubao-gateway/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-client-plugin",
+    "doubao",
+    "gateway",
+    "settings"
+  ]
+}

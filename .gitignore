@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 构建与截图产物（可重建，不入库）
+preview/dist/
+preview/shots/
+
+# 本地备份与运行态文件
+*.bak-*
+*.bak
+diag-live-state.json
+*.log
+
+# 编辑器 / 系统垃圾
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

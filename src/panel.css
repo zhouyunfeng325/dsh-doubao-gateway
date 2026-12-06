@@ -1,0 +1,1107 @@
+/* box-sizing 是防溢出的根：width:100% 的输入件把 padding 算进宽度内 */
+.dbg-root, .dbg-root *{box-sizing:border-box}
+.dbg-root{
+  color-scheme: light dark;
+  --dbg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dbg-anim-fast: 0.16s var(--dbg-ease);
+  --dbg-anim-normal: 0.24s var(--dbg-ease);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px 28px;
+  color: var(--dsw-alias-label-primary, light-dark(#0f1115, #f9fafb));
+  font-size: 13px;
+  line-height: 20px;
+  min-width: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (prefers-color-scheme: dark) {
+  .dbg-root { color-scheme: dark; }
+}
+:root[data-theme="dark"] .dbg-root,
+body.dark .dbg-root,
+[data-color-mode="dark"] .dbg-root {
+  color-scheme: dark;
+}
+.dbg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dbg-lang{appearance:none;flex:none;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;font-weight:600;line-height:16px;min-width:34px;cursor:pointer;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast)}
+.dbg-lang:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-lang:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-title{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.dbg-sub{margin:4px 0 0;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:12px;overflow-wrap:anywhere;line-height:18px}
+.dbg-tabs{position:relative;display:flex;gap:6px;flex-wrap:wrap;border-bottom:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));padding-bottom:8px}
+.dbg-tab-indicator{position:absolute;background:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));border-radius:999px;transition:left .22s var(--dbg-ease),top .22s var(--dbg-ease),width .22s var(--dbg-ease),height .22s var(--dbg-ease),opacity .15s ease;pointer-events:none;z-index:0;box-shadow:0 1px 3px light-dark(rgba(0,0,0,0.12),rgba(0,0,0,0.35))}
+.dbg-tab{position:relative;z-index:1;appearance:none;border:0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;background:transparent;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));transition:color var(--dbg-anim-fast),transform var(--dbg-anim-fast)}
+.dbg-tab:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-tab:active{transform:scale(0.96)}
+.dbg-tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:2px}
+.dbg-tab.on{background:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));color:var(--dsw-alias-label-primary-foreground,light-dark(#ffffff,#0f1115));font-weight:600;box-shadow:0 1px 2px light-dark(rgba(0,0,0,0.1),rgba(0,0,0,0.3))}
+.dbg-tabs.has-indicator .dbg-tab.on{background:transparent;box-shadow:none}
+.dbg-tab-panel{min-width:0;display:flex;flex-direction:column;gap:12px;animation:dbg-panel-slide-right .24s var(--dbg-ease) both}
+.dbg-tab-panel.dbg-slide-left{animation-name:dbg-panel-slide-left}
+@keyframes dbg-panel-slide-right{from{opacity:0.35;transform:translate3d(10px,0,0)}to{opacity:1;transform:none}}
+@keyframes dbg-panel-slide-left{from{opacity:0.35;transform:translate3d(-10px,0,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dbg-tab-indicator{transition:none}.dbg-tab-panel{animation:none}}
+.dbg-card{background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border-radius:16px;box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f)),0 1px 2px light-dark(rgba(16,24,20,.035),rgba(0,0,0,.25)),0 2px 8px light-dark(rgba(16,24,20,.03),rgba(0,0,0,.18));padding:18px 20px;min-width:0;position:relative;transition:border-color var(--dbg-anim-normal),box-shadow var(--dbg-anim-normal)}
+.dbg-welcome-steps{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;line-height:20px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+/* 标题：13.5px / 650 / 收紧字距 —— 比原来 14/600 更"立"，中英混排也不散 */
+.dbg-card h3{margin:0 0 14px;font-size:13.5px;font-weight:650;letter-spacing:-.01em}
+.dbg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:5px 0;min-width:0}
+.dbg-row+.dbg-row{border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+/*
+ * 「需要你动手」的一条待办。
+ *
+ * 为什么不复用 .dbg-row：它是 justify-content:space-between + 单行，
+ * 文案一长（例如「当前账号的模型用量已达上限（deepseek-v4.1-flash），预计
+ * 11/10 14:44 恢复；可切换账号或换模型」）就把右侧按钮**挤出卡片边界**
+ * —— 实拍截图里「去账号页」被裁掉一半。待办文案本来就长短不一，
+ * 所以这里给文字 flex:1 + 允许换行，按钮 flex:0 0 auto 永不被压缩。
+ */
+.dbg-alert-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:38px;padding:6px 0;min-width:0}
+.dbg-alert-row + .dbg-alert-row{border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-alert-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.dbg-alert-text .dbg-pill{white-space:normal;text-align:left}
+.dbg-alert-action{flex:0 0 auto;align-self:center}
+/*
+ * 签到/账号区的读数层次：大号数字 + 进度条 + 账号卡块。
+ *
+ * 原来所有东西都是「label …… value」的 Row：几十行长得一模一样，
+ * 眼睛没法判断哪几个是重点。这里把「汇总读数」和「逐项明细」分开：
+ * 上面三四个大数字回答"整体怎么样"，下面每行一个卡片块回答"每个账号怎么样"。
+ */
+.dbg-stats{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0 18px}
+.dbg-stat{display:flex;flex-direction:column;gap:1px;min-width:84px}
+.dbg-stat b{font-size:21px;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dbg-stat span{font-size:12px;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-meter{height:4px;border-radius:999px;margin:0;overflow:hidden;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-meter>i{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-label-primary,light-dark(#1f2328,#e8eaed));transition:width var(--dbg-anim-normal)}
+.dbg-acct{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-acct+.dbg-acct{margin-top:8px}
+.dbg-acct-main{flex:1 1 auto;min-width:0}
+.dbg-acct-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;font-weight:650;letter-spacing:-.01em}
+.dbg-acct-name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg-acct-sub{margin-top:2px;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-acct-side{display:flex;align-items:center;gap:6px;flex:none}
+.dbg-acct-wrap{margin-top:16px}
+.dbg-acct-region{flex:none;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary,#adb2b8)}
+/*
+ * 卡内分组：标题 + 一条分隔线。
+ * 用途是把「一片同构 Row」切成几段（桥 / 账号 / 能力），
+ * 否则十几个字段连排，找一个值只能逐行扫。
+ */
+.dbg-section-title{margin:18px 0 2px;padding-top:13px;border-top:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--dsw-alias-label-tertiary,#adb2b8)}
+.dbg-section-title:first-child{margin-top:0;padding-top:0;border-top:none}
+/* 诊断项：标题一行 + 详情一行（长文件名/路径右对齐会折成一团乱麻） */
+.dbg-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-version-main{display:flex;align-items:baseline;gap:8px;min-width:0}
+.dbg-version-label{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11.5px}
+.dbg-version-value{font-size:12.5px;font-variant-numeric:tabular-nums}
+.dbg-version-link{display:inline-flex;align-items:center;gap:4px;flex:none;padding:4px 9px;border-radius:7px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-size:11px;line-height:16px;font-weight:600;text-decoration:none;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast)}
+.dbg-version-link:hover{background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-version-link:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-version-inline{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.dbg-version-link.is-inline{padding:2px 7px;font-size:10.5px;line-height:15px;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border-color:transparent}
+.dbg-diag-stats{padding:10px 14px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-diag-note{width:100%;margin:6px 0 0!important;font-size:11px;line-height:16px}
+.dbg-diag-hints{margin-top:12px;padding:10px 12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-diag-hints-head{margin:0 0 4px;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-size:12px;font-weight:650}
+.dbg-diag-hints-body .dbg-note{margin:5px 0 0;font-size:11.5px;line-height:17px}
+.dbg-diag-item{padding:10px 12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));margin-bottom:8px}
+.dbg-diag-item:first-child{padding-top:10px}
+.dbg-diag-item:last-child{margin-bottom:0}
+.dbg-diag-head{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:18px;min-width:0}
+.dbg-diag-detail{margin-top:3px;padding-left:15px;font-size:11.5px;line-height:17px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));overflow-wrap:anywhere}
+.dbg-label{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));flex:0 0 auto;white-space:nowrap}
+.dbg-value{flex:1 1 auto;min-width:0;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;word-break:break-word}
+/* 胶囊：**不换行**。table-layout:auto 下列宽不会小于 nowrap 内容的宽度 */
+.dbg-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:11.5px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f));max-width:100%;white-space:nowrap;transition:background-color var(--dbg-anim-fast)}
+/* 对话页组件不在 .dbg-root 里：动画变量必须自己声明，否则 transition 引用未定义变量会整条失效 */
+.dbg-chat-quota,.dbg-chat-login-inline,.dbg-turn-cost{--dbg-ease:cubic-bezier(0.16,1,0.3,1);--dbg-anim-fast:.16s var(--dbg-ease);--dbg-anim-normal:.24s var(--dbg-ease)}
+.dbg-chat-quota{appearance:none;display:inline-flex;align-items:center;gap:6px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font:inherit;font-size:12px;line-height:20px;padding:1px 9px;cursor:pointer;white-space:nowrap;transition:background-color var(--dbg-anim-fast),color var(--dbg-anim-fast),border-color var(--dbg-anim-fast)}
+.dbg-chat-quota:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-chat-quota:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-chat-quota:disabled{opacity:.6;cursor:default}
+.dbg-chat-quota-dot{width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));flex:none}
+.dbg-chat-quota.warn .dbg-chat-quota-dot{background:#d29922}
+.dbg-chat-quota.bad .dbg-chat-quota-dot{background:#e5534b}
+/* 刷新中：只让状态点呼吸，不换文案 —— 胶囊在顶部工具区，改字宽会顶着邻居抖 */
+@keyframes dbg-quota-blink{0%,100%{opacity:1}50%{opacity:.25}}
+.dbg-chat-quota.busy .dbg-chat-quota-dot{animation:dbg-quota-blink 1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dbg-chat-quota.busy .dbg-chat-quota-dot{animation:none}}
+.dbg-turn-cost{font-size:11px;line-height:18px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));margin-right:8px;white-space:nowrap}
+/* 读不到本轮扣费：用虚线底边标"这不是一个确切数字"，不占有语义色的红（那表示失败）。 */
+.dbg-turn-cost-unknown{color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));border-bottom:1px dashed currentColor;cursor:help}
+/* 正在与账本对账：比终值更淡一档，读作"还没定"，不读作"结果" */
+.dbg-turn-cost-pending{color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-chat-login-inline{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.dbg-chat-login-link{font-size:11.5px;line-height:18px;color:var(--dsw-alias-brand-primary,#6366f1);text-decoration:none;white-space:nowrap;margin-left:0}
+.dbg-chat-login-link:hover{text-decoration:underline}
+.dbg-chat-login-cancel{appearance:none;border:0;background:transparent;padding:0;font:inherit;font-size:11.5px;line-height:18px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));cursor:pointer;white-space:nowrap}
+.dbg-chat-login-cancel:hover{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));text-decoration:underline}
+.dbg-chat-login-cancel:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-chat-login-error{font-size:11.5px;line-height:18px;color:light-dark(#a40e26,#ffb3ad);margin-left:6px;max-width:100%;overflow-wrap:anywhere;display:inline;vertical-align:middle}
+.dbg-dot{width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-label-tertiary,#adb2b8);flex:none;transition:transform var(--dbg-anim-fast)}
+@keyframes dbg-pulse{0%{box-shadow:0 0 0 0 rgba(46,160,67,0.45)}70%{box-shadow:0 0 0 5px rgba(46,160,67,0)}100%{box-shadow:0 0 0 0 rgba(46,160,67,0)}}
+.dbg-dot.ok{background:#2ea043;animation:dbg-pulse 2.2s infinite ease-out}
+@media (prefers-reduced-motion: reduce){.dbg-dot.ok{animation:none}}
+.dbg-dot.warn{background:#d29922}.dbg-dot.bad{background:#e5534b}
+.dbg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.dbg-actions.split{justify-content:space-between}
+.dbg-actions-group{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.dbg-btn{appearance:none;border:.5px solid var(--dsw-alias-border-l1,light-dark(#00000014,#ffffff1a));border-radius:9px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));color:inherit;text-decoration:none;display:inline-block;flex:none;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast)}
+.dbg-btn:hover{background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));border-color:var(--dsw-alias-border-l2,light-dark(#00000028,#ffffff33))}
+.dbg-btn:active:not(:disabled){transform:scale(0.97)}
+.dbg-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-btn.primary{background:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));color:var(--dsw-alias-label-primary-foreground,light-dark(#ffffff,#0f1115));font-weight:600;border-color:transparent}
+.dbg-btn.primary:hover{opacity:.92}
+.dbg-btn:disabled{opacity:.5;cursor:default;transform:none}
+.dbg-note{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:12px;margin:8px 0 0;overflow-wrap:anywhere;line-height:18px}
+.dbg-alert{margin:0 0 10px;padding:9px 12px;border-radius:10px;font-size:12px;background:light-dark(#fff8e1,#3a2f10);color:light-dark(#6b4e00,#f0d38a);border:.5px solid light-dark(#fde68a,#544416);overflow-wrap:anywhere;line-height:18px}
+.dbg-alert.bad{background:light-dark(#ffebe9,#3d1d1b);color:light-dark(#a40e26,#ffb3ad);border-color:light-dark(#fecaca,#5a2623)}
+/* 表格：内容驱动宽度 + 粘性表头 */
+.dbg-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:12px}
+.dbg-table th,.dbg-table td{text-align:left;padding:6px 8px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f));white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:middle}
+.dbg-table th{color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-weight:500;white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));box-shadow:0 1px 0 var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbg-table td.wrap{overflow-wrap:anywhere;word-break:break-word;min-width:160px;max-width:340px}
+/*
+ * 最近请求表：模型列允许省略（失败请求可能根本没有 model），结果列拆成
+ * 「状态 + 归因」两行并 nowrap —— 原先 8 列挤在一个自动表格里，错误文案会
+ * 折成三行，整行高度被撑高，扫读时间线就断了。
+ */
+.dbg-req-table th:nth-child(2),.dbg-req-table td:nth-child(2){max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg-req-table td.dbg-req-result{white-space:nowrap;min-width:122px}
+.dbg-req-table .dbg-req-kind{display:block;margin-top:2px;font-size:10.5px;line-height:15px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-req-table .dbg-req-result.click{cursor:pointer}
+/* 操作列（按钮）：永不换行 */
+.dbg-table td.dbg-actions-col,.dbg-table th.dbg-actions-col{white-space:nowrap;width:1%;text-align:right}
+.dbg-table td.dbg-actions-col>.dbg-btn+.dbg-btn{margin-left:6px}
+.dbg-table tbody tr{transition:background-color var(--dbg-anim-fast)}
+.dbg-table tbody tr:hover td{background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-table tr.bad td{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-table tr.click{cursor:pointer}
+.dbg-scroll{overflow:auto;max-height:420px;min-width:0;position:relative}
+/* 状态列里"胶囊 + 切换按钮"并排 */
+.dbg-status-cell{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* 模型页：主任务（选择 + 保存）在首屏，低频维护动作收进折叠区。 */
+.dbg-models-card{padding:20px}
+.dbg-model-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:14px;border-bottom:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f))}
+.dbg-model-hero-copy{flex:1 1 240px;min-width:0}
+.dbg-model-title-row{display:flex;align-items:center;gap:8px}
+.dbg-model-title-row h3{margin:0;font-size:16px}
+.dbg-model-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 7px;border-radius:999px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11px;font-variant-numeric:tabular-nums}
+.dbg-model-hero-copy>.dbg-note{margin:4px 0 0}
+.dbg-model-hero-side{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex:1 1 auto;flex-wrap:wrap}
+.dbg-model-stats{display:flex;align-items:center;gap:18px}
+.dbg-model-stats>span{display:flex;flex-direction:column;align-items:flex-start;min-width:42px}
+.dbg-model-stats b{font-size:18px;line-height:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.dbg-model-stats small{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));white-space:nowrap}
+.dbg-model-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.dbg-model-search{display:flex;align-items:center;flex:1 1 180px;min-width:0;max-width:none;min-height:34px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:10px;box-shadow:0 1px 2px light-dark(rgba(16,24,20,.04),rgba(0,0,0,.2));transition:border-color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast)}
+.dbg-model-search:hover{border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-model-search:focus-within{border-color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));box-shadow:0 0 0 3px light-dark(rgba(15,17,21,.07),rgba(255,255,255,.09))}
+.dbg-model-search-icon{display:inline-flex;align-items:center;flex:none;margin-left:10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-model-search-input{flex:1 1 auto;width:auto!important;min-width:0;max-width:none;min-height:32px;padding:5px 6px 5px 7px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;outline:none!important}
+.dbg-model-search-clear{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:25px;height:25px;margin-right:4px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font:inherit;font-size:17px;line-height:1;cursor:pointer;transition:background-color var(--dbg-anim-fast),color var(--dbg-anim-fast)}
+.dbg-model-search-clear:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-model-search-clear:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-model-sort{flex:0 0 118px;width:118px;min-height:34px}
+.dbg-model-sort .dbg-dropdown-trigger{width:100%;min-width:0;max-width:none;min-height:34px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border-radius:10px}
+.dbg-model-sort .dbg-dropdown-menu{min-width:130px;width:max-content;max-width:220px}
+.dbg-model-filter{flex:1 1 100%;min-width:0}
+.dbg-model-filter .dbg-segmented-wrap{max-width:100%}
+.dbg-model-summary{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-model-display-options{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:7px 10px;border-radius:9px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-model-inline-note{margin:0 0 8px}
+.dbg-model-tools{margin:0 0 12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-model-tools>summary,.dbg-detail-meta>summary{padding:8px 11px;cursor:pointer;user-select:none;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:12px;font-weight:600;outline-offset:-2px}
+.dbg-model-tools>summary:hover,.dbg-detail-meta>summary:hover{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-model-tools-body{padding:2px 11px 10px}
+.dbg-model-tools-body .dbg-note{margin:8px 0 0}
+.dbg-model-scroll{max-height:min(70vh,640px);border-radius:12px}
+.dbg-table tr.open td{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-detail-row td{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));padding:0 8px 12px}
+.dbg-detail{background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#2a2c30));border-radius:12px;padding:14px;box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f)),0 1px 3px light-dark(rgba(0,0,0,0.03),rgba(0,0,0,0.15));min-width:0}
+.dbg-detail-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-detail-section-head strong{font-size:13px}
+.dbg-detail-section-head .dbg-note{margin:2px 0 0}
+.dbg-model-detail-id{margin-left:0;max-width:55%;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* 详情按用途拆成独立模块：参数区有边界、有标题、有保存方式，不再是一屏连续文本。 */
+.dbg-detail-modules{display:flex;flex-direction:column;gap:12px}
+.dbg-detail-module{border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));overflow:hidden}
+.dbg-detail-module-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f));background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-detail-module-head strong{display:block;font-size:12.5px;line-height:18px}
+.dbg-detail-module-head p{margin:2px 0 0;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11.5px;line-height:17px}
+.dbg-detail-module-tag{flex:none;padding:1px 8px;border-radius:999px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:10.5px;line-height:17px;white-space:nowrap}
+.dbg-detail-module-body{padding:12px}
+.dbg-token-field{min-width:0}
+.dbg-token-field+.dbg-token-field{margin-top:12px;padding-top:12px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-token-field .dbg-token-row{display:grid;grid-template-columns:auto minmax(160px,1fr) auto;align-items:center;column-gap:12px;row-gap:4px}
+.dbg-token-field .dbg-token-control{width:100%;max-width:none;min-width:0}
+.dbg-token-field .dbg-token-value{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.dbg-token-field .dbg-token-input{width:112px;flex:none}
+.dbg-token-hint{margin:5px 0 0;font-size:11.5px}
+.dbg-detail-module-note{margin:10px 0 0;padding-top:9px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f));color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:11.5px;line-height:17px}
+.dbg-detail-meta{margin-top:12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));overflow:hidden}
+.dbg-detail-meta>summary{padding:10px 12px}
+.dbg-detail-meta[open]>summary{border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px;padding:8px 12px 12px}
+.dbg-detail-group-title{grid-column:1/-1;margin-top:4px;padding:8px 0 5px;border-bottom:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-size:11px;font-weight:650;line-height:16px;letter-spacing:.04em}
+.dbg-detail-group-title:first-child{margin-top:0;padding-top:2px}
+.dbg-detail-group-title+.dbg-detail-item{border-top:0}
+.dbg-detail-meta>.dbg-note,.dbg-detail-meta>div>.dbg-note{margin:8px 12px !important}
+.dbg-detail-meta>.dbg-note:last-child,.dbg-detail-meta>div:last-child{margin-bottom:12px}
+.dbg-token-savebar.dbg-detail-savebar{margin-top:0;padding:10px 12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-detail-savebar .dbg-actions{margin-top:4px!important}
+.dbg-detail-item{display:grid;grid-template-columns:minmax(84px,.9fr) minmax(0,1.1fr);align-items:start;gap:8px;min-width:0;font-size:12px;padding:7px 0;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-detail-item span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:16px}
+.dbg-detail-item span:first-child{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));min-width:0;font-size:11.5px;line-height:16px;overflow-wrap:anywhere}
+.dbg-detail-actions{margin-top:12px;padding-top:10px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-model-feedback{margin:0 0 6px;color:light-dark(#18794e,#7ee2b8)}
+.dbg-model-feedback.bad{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-model-table th:nth-child(6),.dbg-model-table td:nth-child(6){width:80px;min-width:80px;white-space:nowrap}
+.dbg-model-table th:nth-child(7),.dbg-model-table td:nth-child(7){width:96px;min-width:96px;white-space:nowrap}
+.dbg-model-table tbody td:nth-child(2){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
+.dbg-model-table tbody tr.bad td{color:inherit}
+.dbg-model-table tbody tr.bad td:first-child{box-shadow:inset 2px 0 0 light-dark(#d1242f,#f85149)}
+.dbg-model-table tbody tr.off td:nth-child(2),.dbg-model-table tbody tr.off td:nth-child(4),.dbg-model-table tbody tr.off td:nth-child(5){color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-model-meta-label{margin-right:6px;font-size:11px;color:var(--dsw-alias-label-tertiary,#adb2b8)}
+.dbg-model-empty{text-align:center;padding:30px 16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-model-empty strong{display:block;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-size:13px}
+.dbg-model-empty p{margin:4px 0 12px;font-size:12px}
+.dbg-model-table.dbg-narrow{display:block;width:100%}
+.dbg-model-table.dbg-narrow thead{display:none}
+.dbg-model-table.dbg-narrow tbody{display:block;width:100%}
+.dbg-model-table.dbg-narrow tr:not(.dbg-detail-row):not(.dbg-model-empty-row){
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr) auto auto;
+  grid-template-areas:"check name actions actions" "check model actions actions" "check meta probe rate";
+  column-gap:10px;row-gap:4px;
+  padding:12px;
+  margin-bottom:8px;
+  border:.5px solid transparent;
+  border-radius:12px;
+  background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));
+  align-items:start;
+  transition:box-shadow var(--dbg-anim-fast),border-color var(--dbg-anim-fast);
+}
+.dbg-model-table.dbg-narrow tr:not(.dbg-detail-row):not(.dbg-model-empty-row):hover{box-shadow:inset 0 0 0 1px var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f))}
+.dbg-model-table.dbg-narrow tr:not(.dbg-detail-row):not(.dbg-model-empty-row).open{border-color:var(--dsw-alias-label-tertiary,#adb2b8)}
+.dbg-model-table.dbg-narrow tr.off{background:transparent;border-style:dashed;border-color:var(--dsw-alias-border-l2,light-dark(#00000028,#ffffff33))}
+.dbg-model-table.dbg-narrow tr.bad td:first-child{box-shadow:none}
+.dbg-model-table.dbg-narrow tr:not(.dbg-detail-row):not(.dbg-model-empty-row)>td{display:block;width:auto;min-width:0;padding:0;border:0;background:transparent!important}
+.dbg-model-table.dbg-narrow td:nth-child(1){grid-area:check;padding-top:3px!important}
+.dbg-model-table.dbg-narrow td:nth-child(2){grid-area:model;font-weight:400;overflow-wrap:anywhere;padding-right:2px!important;color:var(--dsw-alias-label-tertiary,#adb2b8);font-size:11px}
+.dbg-model-table.dbg-narrow td:nth-child(3){grid-area:name;min-width:0;font-size:13px;font-weight:650;letter-spacing:-.01em;line-height:19px}
+.dbg-model-table.dbg-narrow td:nth-child(4){grid-area:meta;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-variant-numeric:tabular-nums;font-size:12px}
+.dbg-model-table.dbg-narrow td:nth-child(5){grid-area:rate;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.dbg-model-table.dbg-narrow td:nth-child(6){grid-area:probe;min-width:80px;text-align:right;white-space:nowrap}
+.dbg-model-table.dbg-narrow td:nth-child(7){grid-area:actions;display:flex;justify-content:flex-end;align-items:flex-start;gap:4px;white-space:nowrap}
+.dbg-model-table.dbg-narrow td:nth-child(7) .dbg-btn{padding:3px 9px;min-height:26px;font-size:12px}
+.dbg-model-table.dbg-narrow tr.dbg-detail-row{display:block;width:100%}
+.dbg-model-table.dbg-narrow tr.dbg-detail-row>td{display:block;width:100%;padding:0 4px 16px;background:transparent!important}
+.dbg-model-table.dbg-narrow tr.dbg-model-empty-row{display:block;width:100%}
+.dbg-model-table.dbg-narrow tr.dbg-model-empty-row>td{display:block;width:100%;padding:0;background:transparent!important}
+.dbg-model-table.dbg-narrow .dbg-detail-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px}
+.dbg-model-table.dbg-narrow .dbg-detail-item{gap:8px}
+.dbg-model-footer{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:11px;line-height:16px}
+.dbg-model-probe-updated{margin:4px 0 0;font-size:11px}
+@media (max-width:560px){.dbg-models-card{padding:14px}.dbg-model-hero-side{justify-content:space-between;gap:12px}.dbg-model-stats{gap:14px}.dbg-model-search{flex:1 1 150px}.dbg-model-sort{flex:0 0 104px;width:104px}.dbg-model-filter .dbg-segmented-wrap{max-width:100%;overflow-x:auto}.dbg-detail-section-head{flex-direction:column}.dbg-model-detail-id{max-width:100%}.dbg-token-field .dbg-token-row{grid-template-columns:minmax(0,1fr) auto}.dbg-token-field .dbg-token-label{grid-column:1;grid-row:1}.dbg-token-field .dbg-token-control{grid-column:1/-1;grid-row:2}.dbg-token-field .dbg-token-value{grid-column:2;grid-row:1}.dbg-token-field .dbg-token-input{width:104px}}
+/* 促销徽章 */
+.dbg-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:10.5px;line-height:16px;background:light-dark(#00000010,#ffffff1f);border:.5px solid transparent;white-space:nowrap;vertical-align:middle;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast)}.dbg-badge.warn{background:light-dark(#fff8e1,#3a2f10);color:light-dark(#6b4e00,#f0d38a);border-color:light-dark(#fde68a,#544416)}
+.dbg-badge.bad{background:light-dark(#ffebe9,#3d1d1b);color:light-dark(#a40e26,#ffb3ad);border-color:light-dark(#fecaca,#5a2623)}
+/* 账号：每账号一行 */
+/* 账号：每账号一个卡片块（原来是「下划线分隔的行」，和模型卡不统一，也读不出边界） */
+.dbg-account{padding:12px;margin-bottom:8px;border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border-bottom:0;transition:background-color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast)}
+.dbg-account:last-child{margin-bottom:0}
+.dbg-account:hover{box-shadow:inset 0 0 0 1px var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f))}
+/*
+ * Pointer 拖拽：被拖行脱离文档流跟手，原位由 placeholder 占住；其余行 FLIP。
+ * transition 必须清空，否则 background/box-shadow 的 --dbg-anim-fast 会把 transform
+ * 也补间成 160ms，拖拽会有滞后。
+ */
+/* 拖行车相对账号列表绝对定位：fixed 会被宿主设置弹窗的 transform 祖先
+   改变参照物，拖影会整体偏移（实测"拖拽飘了"）。absolute 不受祖先影响。 */
+.dbg-account.dbg-account-pointer-drag{position:absolute;z-index:20;margin:0;opacity:1;cursor:grabbing;transition:none;box-shadow:0 12px 32px light-dark(rgba(16,24,20,.18),rgba(0,0,0,.55));pointer-events:none}
+.dbg-account-placeholder{border:1px dashed var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));opacity:.5;pointer-events:none}
+.dbg-account:last-child{border-bottom:0}
+.dbg-account.bad b{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-account-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
+.dbg-account-head b{min-width:0;overflow-wrap:anywhere}
+/* 输入框不再只靠一条下划线：描边 + 浅底 + 圆角，暗色主题同样有明确边界。 */
+.dbg-input,.dbg-select{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:9px;color:inherit;font:inherit;font-size:12.5px;padding:6px 10px;min-width:0;min-height:32px;max-width:100%;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast)}
+.dbg-input::placeholder{color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-input:hover,.dbg-select:hover{border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-input:focus,.dbg-select:focus{outline:none;border-color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));box-shadow:0 0 0 3px light-dark(rgba(15,17,21,.07),rgba(255,255,255,.09))}
+.dbg-input:focus-visible,.dbg-select:focus-visible,.dbg-textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-input{width:200px}
+/* 拖拽手柄（账号排序）：握这里才拖动，避开行内按钮与文本选择 */
+.dbg-grip{
+  cursor:grab;
+  color:var(--dsw-alias-text-weak,light-dark(#8a8f9a,#8a8f9a));
+  font-size:14px;
+  line-height:1;
+  letter-spacing:-1px;
+  user-select:none;
+  flex:0 0 auto;
+  /* 指针拖拽期间不要滚页；同时给 18px 最小命中区 */
+  touch-action:none;
+  min-width:18px;
+  min-height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.dbg-grip:active{cursor:grabbing}
+.dbg-grip:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));outline-offset:2px;border-radius:4px}
+/* 拖起来时给手柄一个更明显的视觉反馈 —— 默认的 cursor:grab 在快速拖动时
+   容易看不出"已经抓起来了"，加个底色让眼手对齐。 */
+.dbg-grip:active,.dbg-grip:focus-visible{background:var(--dsw-alias-border-l2,light-dark(#0000000a,#ffffff10));border-radius:4px}
+/* 账号卡片的新三段布局：head(head) / sub(notes) / toolbar(次要操作)——
+   把「上移/下移/隐藏」从 head 拆出来独占一行，head 就不会因为按钮一多就乱折行。 */
+.dbg-account-title{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.dbg-account-title b{min-width:0;overflow-wrap:anywhere}
+.dbg-account-primary{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-shrink:0}
+.dbg-account-sub{color:var(--dsw-alias-text-weak,light-dark(#5b6271,#a0a4ad));font-size:11.5px;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+.dbg-account-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:6px;flex-wrap:wrap}
+/* 次要操作的小号按钮：和「改名/切换」主按钮区分开，但同款 dbg-btn 形状 */
+.dbg-btn.is-sm{font-size:11.5px;padding:2px 9px;min-height:24px;border-radius:4px;color:var(--dsw-alias-text-weak,light-dark(#3b3f48,#c2c5cc))}
+.dbg-btn.is-sm.primary{color:light-dark(#fff,#0f1115)}
+.dbg-account-toolbar .dbg-input{font-size:12px;padding:3px 8px;min-height:24px}
+
+/*
+ * 生效账号那一行上的「额度上限 + 恢复时间」。
+ *
+ * 用 warn 色而不是普通弱化色：这是一条**会让请求失败**的状态，
+ * 和「剩余 29 天」那种纯信息不是一个重量级。
+ */
+.dbg-account-limit{color:var(--dsw-alias-text-warning,light-dark(#9a5b00,#ffc46b));font-weight:500}
+.dbg-account-limit-label{font-weight:600}
+
+/*
+ * 「备份与找回」区：与上面的账号列表**视觉上必须是两件事**。
+ *
+ * 第一版把两个按钮直接塞在列表控件后面，实拍截图里它们贴着账号卡片、
+ * 与「刷新」同一重量 —— 用户根本认不出这是另一个功能。所以给它一条
+ * 分隔线 + 小标题 + 自己的呼吸空间。
+ */
+.dbg-account-recover{margin-top:14px;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l2,light-dark(#00000014,#ffffff1f))}
+.dbg-account-recover-title{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--dsw-alias-text-weak,light-dark(#3b3f48,#c2c5cc))}
+.dbg-account-recover-note{margin:6px 0 0}
+
+/* 已隐藏的账号：压暗 + 虚线边，一眼看出它不在默认列表里 */
+.dbg-account-hidden{opacity:.62;border-style:dashed}
+/* 插件登录：卡片内部的节距与分组，避免每个元素自己写内联 margin */
+.dbg-login-intro{margin:0 0 12px}
+.dbg-login-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-height:32px}
+.dbg-login-toolbar>.dbg-note{margin:0}
+.dbg-login-toolbar+.dbg-login-toolbar{margin-top:10px}
+.dbg-login-toolbar .dbg-segmented-wrap{flex:0 1 auto;min-width:0}
+.dbg-login-pending{margin-top:12px;padding:12px;border-radius:10px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-login-pending .dbg-note{margin:0 0 8px}
+.dbg-login-pending a{word-break:break-all;color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-login-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dbg-login-warning{margin-top:10px}
+/* 原生箭头在 Windows/暗色下粗细和位置不一致，统一关掉后自己画一个小箭头。 */
+.dbg-select{appearance:none;-webkit-appearance:none;background-color:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));background-image:linear-gradient(45deg,transparent 50%,var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8)) 50%),linear-gradient(135deg,var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8)) 50%,transparent 50%);background-position:calc(100% - 14px) calc(50% + 1px),calc(100% - 9px) calc(50% + 1px);background-size:5px 5px;background-repeat:no-repeat;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:9px;padding:6px 30px 6px 10px;cursor:pointer;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast)}
+.dbg-select:hover{background-color:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-select:focus{outline:none;border-color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));box-shadow:0 0 0 3px light-dark(rgba(15,17,21,.07),rgba(255,255,255,.09))}
+.dbg-select:disabled{opacity:.55;cursor:not-allowed}
+.dbg-select option{background:light-dark(#ffffff,#202226);color:light-dark(#0f1115,#f9fafb)}
+.dbg-hidden-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+/* 分段胶囊选择器 (全圆角 9999px，带平移动画) */
+.dbg-segmented-wrap{display:inline-flex;position:relative;align-items:center}
+.dbg-segmented{position:relative;display:inline-flex;align-items:center;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border:.5px solid var(--dsw-alias-border-l1,light-dark(#00000010,#ffffff1a));border-radius:9999px;padding:2px;gap:2px;user-select:none;max-width:100%;flex-wrap:wrap}
+.dbg-segmented-indicator{position:absolute;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border-radius:9999px;box-shadow:0 1px 3px light-dark(rgba(0,0,0,0.08),rgba(0,0,0,0.35));transition:left .22s cubic-bezier(0.16,1,0.3,1),top .22s cubic-bezier(0.16,1,0.3,1),width .22s cubic-bezier(0.16,1,0.3,1),height .22s cubic-bezier(0.16,1,0.3,1),opacity .15s ease;pointer-events:none;z-index:0}
+.dbg-segmented-item{position:relative;z-index:1;appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));border-radius:9999px;padding:3px 10px;font:inherit;font-size:12px;line-height:16px;cursor:pointer;white-space:nowrap;transition:color .16s ease,transform .12s ease}
+.dbg-segmented-item:hover{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-segmented-item:active{transform:scale(0.96)}
+.dbg-segmented-item.on{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-weight:600}
+.dbg-segmented:not(.has-indicator) .dbg-segmented-item.on{background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));box-shadow:0 1px 3px light-dark(rgba(0,0,0,0.08),rgba(0,0,0,0.35))}
+.dbg-segmented.has-indicator .dbg-segmented-item.on{background:transparent;box-shadow:none}
+@media (prefers-reduced-motion: reduce){.dbg-segmented-indicator{transition:none}}
+/* 多模型对比条与图例 */
+.dbg-prop-bar{display:flex;width:100%;height:10px;border-radius:5px;overflow:hidden;background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));margin:8px 0;box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,0.06),rgba(0,0,0,0.2))}
+.dbg-prop-bar.is-compact{height:6px;border-radius:999px;margin:7px 0 12px}
+.dbg-usage-model-donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 12px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-usage-model-donut{position:relative;width:136px;height:136px;flex:none}
+.dbg-usage-model-donut svg{display:block;width:100%;height:100%}
+.dbg-usage-model-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dbg-usage-model-donut-center span{font-size:10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-usage-model-donut-center strong{max-width:92px;font-size:18px;line-height:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center}
+.dbg-usage-model-donut-legend{flex:1 1 190px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.dbg-usage-model-donut-legend>div{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;line-height:17px}
+.dbg-usage-model-donut-legend i{width:7px;height:7px;border-radius:50%;flex:none}
+.dbg-usage-model-donut-legend span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-usage-model-donut-legend b{flex:none;font-variant-numeric:tabular-nums;font-size:10.5px}
+.dbg-prop-seg{height:100%;transition:width .45s cubic-bezier(0.16,1,0.3,1),opacity .2s ease,transform .2s ease;cursor:pointer;will-change:width}
+.dbg-prop-seg:hover{filter:brightness(1.15)}
+.dbg-prop-legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px;font-size:11.5px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-prop-legend-item{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));border:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff10));cursor:pointer;user-select:none;transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast)}
+.dbg-prop-legend-item:hover{background:var(--dsw-alias-interactive-bg-active,light-dark(#26314814,#ffffff18));border-color:var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff24))}
+.dbg-prop-legend-item.on{border-color:var(--dsw-alias-brand-primary,#4f6bd8);box-shadow:0 0 0 1px var(--dsw-alias-brand-primary,#4f6bd8)}
+.dbg-prop-legend-dot{width:7px;height:7px;border-radius:50%;flex:none;transition:transform .2s ease}
+.dbg-prop-legend-item:hover .dbg-prop-legend-dot{transform:scale(1.2)}
+.dbg-prop-legend-val{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-weight:600;margin-left:2px}
+/* 用量面板工具栏与图表容器进场动画与长度过渡 */
+.dbg-usage-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000f,#ffffff14))}
+.dbg-usage-range-wrap{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;min-width:0}
+.dbg-usage-range-label{font-size:10.5px;line-height:16px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbg-usage-range-label.is-loading{color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-chart-wrap{min-width:0;position:relative}
+.dbg-chart-tooltip{position:absolute;top:2px;transform:translateX(-50%);z-index:3;min-width:150px;max-width:250px;padding:8px 10px;border-radius:10px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));box-shadow:0 8px 22px light-dark(rgba(16,24,40,.14),rgba(0,0,0,.42));pointer-events:none;font-size:10.5px;line-height:16px}
+.dbg-chart-tooltip>strong{display:block;margin-bottom:4px;font-size:11px}
+.dbg-chart-tooltip>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:1px 0;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-chart-tooltip>div>span{flex:1;min-width:0;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-chart-tooltip>div>b{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-weight:650;white-space:nowrap}
+.dbg-chart-tooltip>div>i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none}
+.dbg-chart-tooltip>small{display:block;margin-top:3px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10px;font-variant-numeric:tabular-nums}
+.dbg-chart-legend{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.dbg-chart-legend i{display:inline-block;width:12px;height:3px;border-radius:999px;flex:none}
+.dbg-curve-enter{animation:dbg-curve-fade-in .32s cubic-bezier(0.16,1,0.3,1) both;transform-origin:bottom center}
+.dbg-bar-rect{transition:width .45s cubic-bezier(0.16,1,0.3,1),fill .2s ease,opacity .2s ease;will-change:width}
+@keyframes dbg-curve-fade-in{0%{opacity:0.12;transform:scaleY(0.93)}100%{opacity:1;transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.dbg-curve-enter{animation:none}.dbg-prop-seg,.dbg-bar-rect{transition:none}}
+/* 自定义圆角悬浮下拉菜单 (10px) */
+.dbg-dropdown{position:relative;display:inline-block;min-width:0}
+.dbg-dropdown-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:9px;padding:6px 10px;font:inherit;font-size:12px;line-height:18px;min-height:32px;cursor:pointer;box-shadow:0 1px 2px light-dark(rgba(16,24,20,.035),rgba(0,0,0,.2));transition:background-color var(--dbg-anim-fast),border-color var(--dbg-anim-fast),color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),opacity var(--dbg-anim-fast),transform var(--dbg-anim-fast);min-width:110px;max-width:280px;text-align:left}
+.dbg-dropdown-trigger:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border-color:var(--dsw-alias-border-l3,light-dark(#00000033,#ffffff42))}
+.dbg-dropdown-trigger:disabled{opacity:.55;cursor:not-allowed;background:transparent;box-shadow:none}
+.dbg-dropdown-trigger:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-dropdown-arrow{font-size:9px;color:var(--dsw-alias-label-tertiary,#adb2b8);margin-left:auto;transition:transform var(--dbg-anim-fast);flex:none}
+.dbg-dropdown.open .dbg-dropdown-arrow{transform:rotate(180deg)}
+.dbg-dropdown-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:999;min-width:100%;max-width:320px;max-height:240px;overflow-y:auto;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:10px;box-shadow:0 8px 24px light-dark(rgba(0,0,0,0.15),rgba(0,0,0,0.5));padding:4px;display:flex;flex-direction:column;gap:2px;animation:dbg-dropdown-pop .16s cubic-bezier(0.16,1,0.3,1) both;transform-origin:top left}
+.dbg-dropdown.drop-up .dbg-dropdown-menu{top:auto;bottom:calc(100% + 4px);box-shadow:0 -8px 24px light-dark(rgba(0,0,0,0.15),rgba(0,0,0,0.5));animation-name:dbg-dropdown-pop-up;transform-origin:bottom left}
+@keyframes dbg-dropdown-pop{from{opacity:0;transform:translateY(-6px) scale(0.97)}to{opacity:1;transform:none}}
+@keyframes dbg-dropdown-pop-up{from{opacity:0;transform:translateY(6px) scale(0.97)}to{opacity:1;transform:none}}
+.dbg-dropdown-menu::-webkit-scrollbar{width:5px}
+.dbg-dropdown-menu::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l2,light-dark(#00000028,#ffffff33));border-radius:999px}
+.dbg-dropdown-menu::-webkit-scrollbar-track{background:transparent}
+.dbg-dropdown-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));transition:background-color var(--dbg-anim-fast);user-select:none;border:0;background:transparent;width:100%;text-align:left;font:inherit}
+.dbg-dropdown-item:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-dropdown-item.on{background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));font-weight:600}
+.dbg-dropdown-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:-2px}
+/* 上下文长度：滑块 + 刻度。官方 GUI 是连续滑杆，这里按**目录里真实存在的档位**
+   吸附（自动 / 300K / 600K / 1M…），既不会滑出一个模型不支持的中间值，也保留
+   一眼能看懂的梯度。 */
+.dbg-context-block{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;min-width:0}
+.dbg-context-slider-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.dbg-context-value{font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));min-width:72px;font-variant-numeric:tabular-nums}
+.dbg-context-control{display:flex;flex-direction:column;gap:1px;flex:1 1 260px;min-width:200px;max-width:430px}
+.dbg-range{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}
+.dbg-range::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,var(--dsw-alias-brand-primary,#6366f1) 0%,var(--dsw-alias-brand-primary,#6366f1) var(--dbg-pct,0%),var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e)) var(--dbg-pct,0%),var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e)) 100%)}
+.dbg-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--dsw-alias-bg-module-platform,light-dark(#fff,#202226));border:2px solid var(--dsw-alias-brand-primary,#6366f1);margin-top:-5px;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.45));transition:transform var(--dbg-anim-fast)}
+.dbg-range::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.dbg-range:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:3px;border-radius:999px}
+.dbg-range:disabled{opacity:.55;cursor:not-allowed}
+.dbg-range::-moz-range-track{height:4px;border-radius:999px;background:var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e))}
+.dbg-range::-moz-range-progress{height:4px;border-radius:999px;background:var(--dsw-alias-brand-primary,#6366f1)}
+.dbg-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--dsw-alias-bg-module-platform,light-dark(#fff,#202226));border:2px solid var(--dsw-alias-brand-primary,#6366f1);box-shadow:0 1px 3px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.45))}
+.dbg-context-ticks{position:relative;height:17px;margin:0 7px;font-size:11px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));overflow:hidden}
+.dbg-context-tick-mark{position:absolute;top:-1px;width:1px;height:4px;background:var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));transform:translateX(-50%)}
+.dbg-context-tick-label{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:12px}
+.dbg-context-tick-label.first{left:0!important;transform:none}
+.dbg-context-tick-label.last{left:auto!important;right:0;transform:none}
+.dbg-context-tick-label.on{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb));font-weight:600}
+/* 上下文窗口（Token）：输入/输出两行共用“滑块粗选 + 数值框精确”。 */
+.dbg-token-section{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dbg-token-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.dbg-token-head>.dbg-note{margin:0}
+.dbg-token-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;margin-top:6px}
+.dbg-token-label{min-width:96px}
+.dbg-token-control{display:flex;flex-direction:column;gap:1px;flex:1 1 260px;min-width:200px;max-width:430px}
+.dbg-token-input{width:112px;font-variant-numeric:tabular-nums}
+.dbg-token-warn{color:light-dark(#8a5a00,#ffd28a)}
+.dbg-token-problem{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-token-savebar{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding-top:8px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#00000014,#ffffff1f))}
+@media (max-width: 560px){.dbg-token-row>.dbg-token-label{flex:1 1 100%}}
+.dbg-check{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));white-space:nowrap;cursor:pointer;user-select:none}
+.dbg-log{margin:0;max-height:360px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:17px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#00000028));border-radius:8px;padding:8px 10px;border:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:4px 2px;min-width:0}
+.dbg-msg{padding:8px 12px;border-radius:12px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:88%;line-height:19px;box-shadow:0 1px 2px light-dark(rgba(0,0,0,0.04),rgba(0,0,0,0.15))}
+.dbg-msg.user{align-self:flex-end;background:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));color:var(--dsw-alias-label-primary-foreground,light-dark(#ffffff,#0f1115))}
+.dbg-msg.assistant{align-self:flex-start;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-msg.meta{align-self:center;background:transparent;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:11.5px;padding:0;box-shadow:none;border:0}
+.dbg-msg-meta{display:block;margin-top:6px;padding-top:5px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#00000014,#ffffff1a));color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:11px;font-variant-numeric:tabular-nums}
+.dbg-textarea{display:block;width:100%;max-width:100%;min-height:64px;resize:vertical;background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14));border:.5px solid var(--dsw-alias-border-l1,light-dark(#00000010,#ffffff14));border-radius:10px;color:inherit;font:inherit;font-size:12.5px;padding:8px 10px;margin:0;transition:border-color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast)}
+.dbg-textarea:focus{outline:none;border-color:var(--dsw-alias-brand-primary,light-dark(#0f1115,#f9fafb));box-shadow:0 0 0 2px light-dark(rgba(0,0,0,0.06),rgba(255,255,255,0.1))}
+.dbg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+/* 用量页指标更多（模型/搜索/失败/积分），单独用 4 列，避免 3 列时最后一行空一格 */
+.dbg-usage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width: 920px){.dbg-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width: 700px){.dbg-usage-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width: 540px){.dbg-grid{grid-template-columns:repeat(2,1fr)}}
+.dbg-metric{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480c,#ffffff10));border:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000d,#ffffff14));border-radius:12px;padding:10px 12px;min-width:0;transition:transform var(--dbg-anim-fast),background-color var(--dbg-anim-fast),box-shadow var(--dbg-anim-fast),border-color var(--dbg-anim-fast)}
+.dbg-metric:hover{transform:translateY(-2px);background:var(--dsw-alias-interactive-bg-active,light-dark(#26314814,#ffffff18));box-shadow:0 3px 10px light-dark(rgba(0,0,0,0.04),rgba(0,0,0,0.25))}
+.dbg-metric b{display:block;font-size:18px;font-weight:600;margin-top:4px;overflow-wrap:anywhere;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.dbg-metric span{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11.5px;font-weight:500}
+.dbg-metric.warn{border-color:light-dark(#fca5a5,#7f1d1d);background:light-dark(#fff5f5,#2c1414)}
+.dbg-metric.warn b{color:light-dark(#dc2626,#f87171)}
+.dbg-metric.brand b{color:var(--dsw-alias-brand-primary,#4f6bd8)}
+.dbg-bar{height:6px;border-radius:3px;background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));overflow:hidden;margin-top:6px}
+.dbg-bar i{display:block;height:100%;background:#2ea043;transition:width .45s cubic-bezier(0.16,1,0.3,1);will-change:width}
+.dbg-bar i.warn{background:#d29922}
+.dbg-bar i.bad{background:#e5534b}
+/* 积分卡：概览页的头条指标 */
+.dbg-quota{background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226))}
+.dbg-quota-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dbg-quota-label{color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:12px;letter-spacing:.04em}
+.dbg-quota-total{font-size:38px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;overflow-wrap:anywhere}
+.dbg-quota-pkgs{display:flex;flex-direction:column;margin-top:14px;border-top:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f))}
+.dbg-quota-pkg{padding:11px 0 12px;min-width:0;border-bottom:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f))}
+.dbg-quota-pkg:last-child{border-bottom:0}
+.dbg-quota-pkg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.dbg-quota-pkg-name{font-size:12.5px;font-weight:550;min-width:0;overflow-wrap:anywhere}
+.dbg-quota-pkg-num{font-size:12px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));white-space:nowrap}
+.dbg-quota-pkg-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.dbg-quota-expiry{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;line-height:17px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));overflow-wrap:anywhere}
+.dbg-quota-expiry-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+.dbg-quota-expiry.dbg-expiry-soon .dbg-quota-expiry-dot,.dbg-quota-expiry.dbg-expiry-urgent .dbg-quota-expiry-dot{opacity:1}
+.dbg-quota-more{appearance:none;border:0;background:light-dark(#00000007,#ffffff10);color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font:inherit;font-size:11px;line-height:16px;cursor:pointer;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex:none;transition:background var(--dbg-anim-fast),color var(--dbg-anim-fast)}
+.dbg-quota-more:hover{background:light-dark(#0000000f,#ffffff1c);color:var(--dsw-alias-label-primary,light-dark(#1f2328,#f0f1f3))}
+.dbg-quota-more:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:2px}
+.dbg-quota-chevron{font-size:9px;line-height:1;opacity:.7;transform:translateY(-.5px)}
+.dbg-quota-batches{margin:8px 0 0;padding:8px;border-radius:12px;background:light-dark(#f5f5f4,#17181b);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;max-height:340px;overflow:auto;overscroll-behavior:contain;animation:dbg-quota-reveal .18s ease-out}
+.dbg-quota-batch{display:flex;flex-direction:column;gap:5px;min-width:0;padding:8px 9px 9px;border-radius:9px;background:light-dark(#ffffff,#202226);box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l2,light-dark(#00000014,#ffffff1f));font-variant-numeric:tabular-nums}
+.dbg-quota-batch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.dbg-quota-batch-date{min-width:0;white-space:nowrap;font-size:11.5px;font-weight:550;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-quota-batch-rel{min-width:0;font-size:10.5px;line-height:14px;color:var(--dsw-alias-label-tertiary,light-dark(#8a8f94,#9aa0a6));overflow-wrap:anywhere}
+.dbg-quota-batch-bar{width:100%;height:3px;margin-top:1px;border-radius:999px;background:light-dark(#00000014,#ffffff1f);overflow:hidden}
+.dbg-quota-batch-bar i{display:block;height:100%;border-radius:999px;background:#2ea043}
+.dbg-quota-batch-bar i.warn{background:#d29922}
+.dbg-quota-batch-bar i.bad{background:#e5534b}
+.dbg-quota-batch-amt{flex:none;white-space:nowrap;text-align:right;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+@keyframes dbg-quota-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+.dbg-expiry-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 10px;border-radius:9px;font-size:12px;line-height:18px;background:light-dark(#fff8e1,#3a2f10);color:light-dark(#6b4e00,#f0d38a);border:.5px solid light-dark(#fde68a,#544416)}
+.dbg-expiry-notice.bad{background:light-dark(#ffebe9,#3d1d1b);color:light-dark(#a40e26,#ffb3ad);border-color:light-dark(#fecaca,#5a2623)}
+.dbg-expiry-text{min-width:0;overflow-wrap:anywhere}
+.dbg-expiry-dismiss{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:6px;opacity:.75;flex:none}
+.dbg-expiry-dismiss:hover{opacity:1;background:light-dark(#0000000d,#ffffff14)}
+.dbg-expiry-dismiss:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#6366f1);outline-offset:1px}
+.dbg-expiry-soon{color:light-dark(#8a5a00,#f0d38a)}
+.dbg-expiry-urgent{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-chart{width:100%;max-width:100%;height:auto;display:block}
+/* 用量页：范围控制 → 六项指标 → 趋势 → 模型 → 明细，和 Qoder 面板同一信息节奏。 */
+.dbg-usage-page{display:flex;flex-direction:column;gap:16px;min-width:0;container-type:inline-size}
+/* 面板宽度不等于窗口宽度：固定三列，避免六列在设置弹窗里把数值和标签挤成竖排。 */
+.dbg-usage-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dbg-usage-kpi{padding:12px 13px;min-height:88px}
+.dbg-usage-kpi b{margin-top:4px;font-size:20px;line-height:24px;white-space:nowrap;overflow-wrap:normal}
+.dbg-usage-kpi-hint{display:block;margin-top:5px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10.5px;line-height:15px;overflow-wrap:anywhere}
+.dbg-usage-kpi.warn{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480c,#ffffff10));border-color:light-dark(#fca5a5,#7f1d1d)}
+.dbg-usage-kpi.warn b{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-usage-kpi.bad{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480c,#ffffff10));border-color:light-dark(#fca5a5,#7f1d1d)}
+.dbg-usage-kpi.bad b{color:light-dark(#a40e26,#ffb3ad)}
+.dbg-usage-kpi.attention{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480c,#ffffff10));border-color:light-dark(#eac77a,#6b5420)}
+.dbg-usage-kpi.attention b{color:light-dark(#8a5a00,#f0c36d)}
+.dbg-usage-kpi.brand b{color:light-dark(#3f5cc4,#8fb0ff)}
+.dbg-usage-kpi.has-extra{position:relative;padding-right:60px}
+.dbg-usage-kpi-ring{position:absolute;right:11px;top:50%;width:44px;height:44px;transform:translateY(-50%)}
+.dbg-usage-kpi-ring>svg{display:block;width:100%;height:100%}
+.dbg-usage-kpi-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dbg-usage-kpi-ring-center strong{font-size:11px;line-height:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.dbg-usage-kpi-ring-center span{font-size:8px;line-height:10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-usage-card-note{margin:-6px 0 12px}
+.dbg-chart-wrap+.dbg-usage-card-note{margin-top:12px}
+.dbg-usage-section-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.dbg-usage-section-left{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.dbg-usage-details{margin-top:14px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));overflow:hidden}
+.dbg-usage-details>summary{padding:8px 11px;cursor:pointer;user-select:none;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11.5px;font-weight:600}
+.dbg-usage-details>summary:hover{color:var(--dsw-alias-label-primary,light-dark(#0f1115,#f9fafb))}
+.dbg-usage-details[open]>summary{border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-usage-details-body{padding:9px 11px}
+.dbg-usage-details-body .dbg-note{margin:0 0 5px;font-size:11.5px;line-height:17px}
+.dbg-usage-details-body .dbg-note:last-child{margin-bottom:0}
+.dbg-usage-model-list{margin-top:4px;border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f));max-height:520px;overflow:auto;overscroll-behavior:contain}
+.dbg-usage-model-more{display:flex;align-items:center;justify-content:center;padding:10px 0 2px}
+.dbg-usage-model-more-count{margin-left:5px;padding:0 6px;border-radius:999px;background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24));font-size:10px;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-usage-model-row{padding:11px 2px;border-bottom:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-usage-model-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.dbg-usage-model-name{display:flex;align-items:center;gap:7px;min-width:0}
+.dbg-usage-model-name strong{min-width:0;overflow-wrap:anywhere;font-size:12.5px;line-height:18px}
+.dbg-usage-model-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dbg-usage-model-nums{display:flex;align-items:baseline;gap:8px;flex:none;font-variant-numeric:tabular-nums}
+.dbg-usage-model-nums b{font-size:12.5px}
+.dbg-usage-model-nums span{font-size:11px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-usage-model-track{height:5px;margin-top:8px;border-radius:999px;overflow:hidden;background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24))}
+.dbg-usage-model-track i{display:block;height:100%;min-width:0;border-radius:999px;transition:width .45s var(--dbg-ease)}
+.dbg-usage-model-meta{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-top:6px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:11px;line-height:16px;font-variant-numeric:tabular-nums}
+.dbg-usage-trend-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:9px 10px;border-radius:10px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-usage-trend-facts>div{min-width:0;padding:0 4px}
+.dbg-usage-trend-facts>div+div{border-left:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-usage-trend-facts span{display:block;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10.5px;line-height:15px}
+.dbg-usage-trend-facts strong{display:block;margin-top:2px;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dbg-usage-structure{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:stretch}
+.dbg-usage-structure-panel{min-width:0;padding:14px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));box-shadow:0 1px 2px light-dark(rgba(16,24,20,.03),rgba(0,0,0,.16))}
+.dbg-usage-panel-title{margin:0 0 2px;font-size:12px;font-weight:650}
+.dbg-usage-panel-sub{margin:0 0 10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10.5px;line-height:15px}
+.dbg-usage-donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dbg-usage-donut{position:relative;width:124px;height:124px;flex:none}
+.dbg-usage-donut svg{display:block;width:100%;height:100%}
+.dbg-usage-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dbg-usage-donut-center span{font-size:10px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8))}
+.dbg-usage-donut-center strong{font-size:18px;line-height:22px;font-variant-numeric:tabular-nums}
+.dbg-usage-donut-legend{flex:1 1 120px;min-width:110px;display:flex;flex-direction:column;gap:8px}
+.dbg-usage-donut-legend>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline}
+.dbg-usage-donut-name{display:flex;align-items:center;gap:5px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11px}
+.dbg-usage-donut-name i{width:7px;height:7px;border-radius:50%;flex:none}
+.dbg-usage-donut-legend strong{font-size:12px;font-variant-numeric:tabular-nums}
+.dbg-usage-donut-legend small{grid-column:2;text-align:right;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10px}
+.dbg-usage-donut-legend .dbg-note{margin:2px 0 0;font-size:10.5px;line-height:16px}
+.dbg-usage-bars{min-width:0}
+.dbg-usage-bar-tooltip{top:8px}
+.dbg-usage-bars-legend{display:flex;align-items:center;gap:14px;margin-top:5px;font-size:10.5px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6))}
+.dbg-usage-bars-legend span{display:inline-flex;align-items:center;gap:5px}
+.dbg-usage-bars-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.dbg-usage-extra-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.dbg-usage-extra-group{min-width:0;padding:12px;border:.5px solid var(--dsw-alias-border-l2,light-dark(#0000001a,#ffffff1f));border-radius:12px;background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a))}
+.dbg-usage-extra-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dbg-usage-extra-head strong{font-size:12px;line-height:18px}
+.dbg-usage-extra-head span{font-size:10.5px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbg-usage-extra-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.dbg-usage-extra-stats>div{min-width:0;padding:7px 8px;border-radius:8px;background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));border:.5px solid var(--dsw-alias-border-l1,light-dark(#0000000a,#ffffff0f))}
+.dbg-usage-extra-stats span{display:block;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-size:10px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbg-usage-extra-stats b{display:block;margin-top:2px;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbg-usage-share-bar{display:flex;width:100%;height:6px;margin-top:10px;border-radius:999px;overflow:hidden;background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24))}
+.dbg-usage-share-bar i{display:block;height:100%}
+.dbg-usage-extra-group .dbg-note{margin:8px 0 0;font-size:10.5px;line-height:16px}
+.dbg-usage-footnote{margin:0;font-size:11px}
+@media (max-width:920px){.dbg-usage-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.dbg-usage-structure{grid-template-columns:minmax(0,1fr)}.dbg-usage-trend-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dbg-usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dbg-usage-kpi b{font-size:18px}.dbg-usage-model-head{align-items:flex-start}.dbg-usage-model-nums{flex-direction:column;align-items:flex-end;gap:0}}
+@container (max-width:560px){.dbg-usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dbg-usage-trend-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.dbg-usage-structure{grid-template-columns:minmax(0,1fr)}}
+/* 统一的"正在加载"占位 */
+.dbg-loading{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:12.5px;padding:14px 2px}
+.dbg-spinner{width:13px;height:13px;border-radius:50%;border:2px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff2e));border-top-color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));animation:dbg-spin .7s linear infinite;flex:none}
+@keyframes dbg-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.dbg-spinner{animation-duration:2s}}
+/*
+ * 统一降级：设置页挂在 .dbg-root 下；对话页组件不在 .dbg-root 里，用 dbg-chat-* /
+ * dbg-turn-cost 前缀单独兜住。**不要写裸星号选择器** —— 这页 CSS 是全局注入的，
+ * 会把 dsh 宿主自己的动画也一起关掉。
+ *
+ * 只压时长、不删动画名，依赖 animationend/transitionend 的逻辑仍能收到事件；
+ * 加载 spinner 是必要信息，保留 2s 慢转。
+ */
+@media (prefers-reduced-motion: reduce){
+  .dbg-root,.dbg-root *,
+  [class^="dbg-chat-"],[class*=" dbg-chat-"],[class^="dbg-chat-"] *,[class*=" dbg-chat-"] *,
+  .dbg-turn-cost,.dbg-turn-cost *{
+    animation-duration:.01ms!important;
+    animation-delay:0ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    transition-delay:0ms!important;
+    scroll-behavior:auto!important;
+  }
+  .dbg-root .dbg-spinner{animation-duration:2s!important}
+  .dbg-metric:hover,.dbg-prop-legend-item:hover .dbg-prop-legend-dot,.dbg-range::-webkit-slider-thumb:hover,
+  .dbg-tab:active,.dbg-btn:active:not(:disabled),.dbg-segmented-item:active{transform:none}
+}
+/* 触摸/粗指针：hover 会粘住，位移与缩放收掉，颜色和边框反馈保留 */
+@media (hover: none){
+  .dbg-metric:hover,.dbg-prop-legend-item:hover .dbg-prop-legend-dot,.dbg-range::-webkit-slider-thumb:hover{transform:none}
+}
+
+/*
+ * ───────────────── 右侧栏（sidebar.right）的宽度适配 ─────────────────
+ *
+ * 右栏**不是固定宽度**：默认 320px、可拖宽，窄屏下会全屏、还能拖成任意大小的
+ * 浮动面板。同一份内容要在 240px 到 1400px 之间都成立，所以这里按**容器宽度**
+ * 分四档（container query，不是 media query —— 窗口 1400px 时右栏仍可能只有
+ * 320px，看视口会判错）。
+ *
+ *   ≥ 620px   宽（全屏右栏 / 大浮动窗）：清单双栏，控件不再撑满整行
+ *   ≥ 460px   中（拖宽后的停靠栏）：内边距与字号上调，按钮并排
+ *   ≥ 300px   常规（默认停靠宽度 320px）：本文件下面的基线
+ *   <  300px  极窄（拖到最窄 / 小窗浮动）：只做减法 —— 控件铺满、副标题让位
+ *
+ * ## 四个必须这样做、不能"看起来等价"的细节
+ *
+ * 1. **容器必须是 .dbg-rail，内边距必须在 .dbg-rail-body 上。**
+ *    container-type: inline-size 量的是容器自己的**内容盒**。如果把 padding
+ *    一起写在容器上，320px 的右栏内容盒只有 296px，会掉进"极窄"档；
+ *    更糟的是各档改 padding 会反过来改量到的宽度，档位来回跳（反馈环）。
+ * 2. **滚动条也必须下沉到 .dbg-rail-body。**
+ *    实测（本轮）：overflow: auto 写在容器上时，纵向滚动条会占掉内容盒约
+ *    15px —— 拖到 300px 量到 285px，CSS 与 JS 一起判成"极窄"，正好差一档。
+ * 3. **必须显式 padding:0 覆盖 .dbg-root。**
+ *    本组件同时挂了 dbg-root（拿基础字号与变量）与 dbg-rail（当容器）。
+ *    dbg-root 带 padding: 4px 2px 28px，同权重、且它在样式表里更靠前 —— 但
+ *    两条规则都命中同一个元素时**后者才生效**，而 dbg-rail 早先把 padding
+ *    删了（挪去 body），于是 dbg-root 那 2px 左右内边距又回来了：内容盒少 4px。
+ *    实测后果：300 / 460 / 620 三个阈值**全部差一档** —— 拖到 300 还是窄版、
+ *    拖到 620 还没到双栏。容器这一层的内边距必须是 0，一个像素都不能留。
+ * 4. **宽度不只是 CSS 的事。** 极窄档要换的是**文案**（标题太长会挤成省略号），
+ *    这类只能用 JS 判档 —— 见 useRailTier。CSS 管排版，JS 管内容。
+ */
+.dbg-rail{
+  container-type:inline-size;
+  container-name:dbg-rail;
+  display:flex;flex-direction:column;
+  height:100%;min-height:0;box-sizing:border-box;overflow:hidden;
+  /* 覆盖 dbg-root 的 padding：容器留白会把 @container 量到的宽度改小（见上） */
+  padding:0;margin:0;gap:0;
+  font-size:12.5px;
+  /* 字号也跨档变（12 / 12.5 / 13）—— 不插值的话拖宽时文字会"跳一级" */
+  transition:font-size .18s var(--dbg-ease);
+}
+.dbg-rail-body{
+  display:flex;flex-direction:column;gap:10px;
+  /* 上下边距**各档一致**（12 / 18）：窄档只该收横向留白，纵向留白一缩，
+     内容就贴到 tab 条与底边上了 —— 早先极窄档写成 10/14 就是这个观感问题。 */
+  padding:12px 12px 18px;box-sizing:border-box;flex:1 1 auto;min-height:0;overflow:auto;
+  /* 档位是硬阈值（container query 不插值），所以把**会变的几何量**做成过渡：
+     拖宽跨过 300 / 460 / 620 时不会再"啪"地跳一下。 */
+  transition:padding .18s var(--dbg-ease),gap .18s var(--dbg-ease);
+}
+/*
+ * 矮面板：body 自己**不再滚动** —— 滚动交给 .dbg-rail-scroll，dock 留在
+ * body 的正常流里。两者都 overflow:auto 时，body 会先按内容撑出滚动区，
+ * dock 落在 body 的 padding-bottom 里，被容器的 overflow:hidden 裁掉一半
+ * （实测：dock 上缘可见、按钮只露出几个像素）。
+ */
+@container dbg-rail (max-height:419px){
+  .dbg-rail-body{overflow:hidden;padding-bottom:8px}
+}
+.dbg-rail-inner{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;flex:1 1 auto;transition:gap .18s var(--dbg-ease),max-width .18s var(--dbg-ease)}
+/*
+ * 滚动区 + 常驻操作条。
+ *
+ * .dbg-rail-scroll 吃掉剩余高度并自己滚（min-height:0 是关键：flex 子项默认
+ * min-height 等于内容高度，省了它滚动区会被内容顶开、底部条照样被推出视口）。
+ * .dbg-rail-dock 不参与压缩，永远贴在面板底部。
+ *
+ * 为什么不用 position:sticky 让卡片里的操作条"贴底"：操作条在卡片内部，粘性
+ * 被卡片边界夹住，滚出卡片就跟着走了（实测无效）。只能真的提到滚动区之外。
+ *
+ * ⚠️ 这条 .dbg-rail-page 必须把**几何**写全（flex:1 / min-height:0 / gap），
+ * 因为下面还有一条同名规则专门管**入场动画**。两条规则同权重、后者生效 ——
+ * 早期只在动画那条里写了 display:flex，几何全丢，结果整页按内容撑高，
+ * dock 被推到容器外（实拍：320px 高时底部操作条完全看不见）。
+ */
+/*
+ * 高度链必须**一路不断**：.dbg-rail-body → .dbg-rail-inner → .dbg-rail-page → .dbg-rail-scroll。
+ * 每一层都要 min-height:0，否则 flex 子项会按内容高度撑开，整条链就"漏"了 ——
+ * 实测：把内容包进 .dbg-rail-inner（宽档限宽需要）之后忘了给 inner 加 min-height:0，
+ * 结果矮面板里内容把容器撑到 640px（可视 300），滚动区与底部条全被顶出去。
+ */
+.dbg-rail-page{display:flex;flex-direction:column;gap:0;min-height:0;flex:1 1 auto;min-width:0}
+/*
+ * 滚动容器**不能靠 padding-right 给滚动条让位**。
+ *
+ * 那 2px 会把里面的卡片压窄（实测：卡片 314px，而不在滚动区里的分段控件
+ * 是 316px），于是页面出现"三段控件比卡片宽 2px"的错位 —— 一眼能看出来。
+ *
+ * 也不能用 scrollbar-gutter: stable：它会**无条件**预留 15px 槽位
+ * （没有滚动条时也留），卡片反而缩到 301px，差得更多（实测）。
+ *
+ * 所以：滚动条用 overlay 形态（覆盖在内容上，不占宽度）。Windows Chrome 上
+ * 需要给 webkit-scrollbar 配成透明轨道才真的不占位，见下一条规则。
+ */
+.dbg-rail-scroll{
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;
+  overflow:auto;
+  padding-right:0;
+}
+/*
+ * overlay 滚动条：拇指半透明、轨道透明、不占布局宽度。
+ * 这样卡片和滚动区外的分段控件**右边界严格对齐**，滚动时也只盖住几像素。
+ */
+.dbg-rail-scroll::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+.dbg-rail-scroll::-webkit-scrollbar-track{background:transparent;border:0}
+.dbg-rail-scroll::-webkit-scrollbar-thumb{
+  background:light-dark(rgba(0,0,0,.18),rgba(255,255,255,.22));
+  border-radius:999px;
+  /* 用透明边框把拇指收窄，视觉上更细，且不额外占位 */
+  border:2px solid transparent;
+  background-clip:content-box;
+}
+.dbg-rail-scroll::-webkit-scrollbar-thumb:hover{
+  background:light-dark(rgba(0,0,0,.28),rgba(255,255,255,.32));
+  background-clip:content-box;
+}
+.dbg-rail-scroll>.dbg-card{flex:none}
+.dbg-rail-dock{
+  flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  /* 下边距给足：dock 是**常驻**的，贴着容器底边会被裁掉一半（实测过） */
+  padding:8px 0 10px;margin-top:2px;
+  border-top:.5px solid var(--dsw-alias-border-l1,light-dark(#00000010,#ffffff1a));
+  background:var(--dsw-alias-bg-module-platform,light-dark(#ffffff,#202226));
+}
+.dbg-rail-dock .dbg-btn{flex:0 0 auto}
+.dbg-rail-dockinfo{
+  flex:1 1 auto;min-width:0;text-align:right;
+  font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dbg-rail-head{display:flex;align-items:center;gap:8px;min-width:0}
+.dbg-rail-title{flex:1 1 auto;min-width:0;font-size:13px;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:font-size .18s var(--dbg-ease)}
+/*
+ * 切页时的入场：极短、极小位移 —— 只为了"这一页换了"，不是特效。
+ *
+ * 这条**只管动画**：几何（flex / min-height / gap）在上面那条规则里。
+ * 同权重两条规则，后者生效，所以这里绝不能重写 display / gap ——
+ * 早期就是在这里补了 display:flex 却丢了 min-height:0，整页按内容撑高，
+ * 底部常驻操作条被推出容器（实拍：320px 高时完全看不见）。
+ */
+.dbg-rail-page{animation:dbg-rail-page-in .16s var(--dbg-ease) both}
+@keyframes dbg-rail-page-in{from{opacity:.45;transform:translate3d(0,2px,0)}to{opacity:1;transform:none}}
+/* 右栏自己的 reduced-motion 兜底：文件末尾那条通用规则只覆盖 .dbg-root 及其
+   子元素，而 --dbg-ease 在这里是新声明的，动画仍会跑 —— 这里显式关掉。 */
+@media (prefers-reduced-motion: reduce){
+  .dbg-rail,.dbg-rail *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .dbg-rail-page{animation:none}
+}
+.dbg-rail .dbg-card{padding:12px;border-radius:12px;transition:padding .18s var(--dbg-ease),border-radius .18s var(--dbg-ease),border-color var(--dbg-anim-normal),box-shadow var(--dbg-anim-normal)}
+.dbg-rail .dbg-card h3{margin:0 0 10px;font-size:12.5px}
+.dbg-rail .dbg-row{min-height:30px;padding:3px 0;gap:8px;font-size:12px}
+.dbg-rail .dbg-stats{gap:16px;margin:8px 0 10px}
+.dbg-rail .dbg-stat{min-width:64px}
+.dbg-rail .dbg-stat b{font-size:18px}
+.dbg-rail .dbg-stat span{font-size:11px;line-height:15px}
+.dbg-rail .dbg-note{margin:6px 0 0;font-size:11.5px;line-height:17px}
+.dbg-rail .dbg-alert{margin:0 0 8px;padding:8px 10px;font-size:11.5px;line-height:17px}
+.dbg-rail .dbg-actions{gap:6px}
+.dbg-rail .dbg-btn{padding:5px 10px;font-size:12px}
+.dbg-rail .dbg-input,.dbg-rail .dbg-select{width:100%;font-size:12px;min-height:30px;padding:5px 9px}
+/*
+ * 三段控件要与卡片**左右边界严格对齐**。
+ *
+ * 实测（340px 栏）：不加 box-sizing:border-box 时 .dbg-segmented 的
+ * 0.5px 边框会被算在 100% 之外，整条比卡片宽 2px —— 右边缘突出来一格。
+ * 同理 .dbg-segmented-wrap 也要 border-box，否则外层再套一圈时同样溢出。
+ */
+.dbg-rail .dbg-segmented-wrap{display:flex;width:100%;box-sizing:border-box;min-width:0}
+.dbg-rail .dbg-segmented{display:flex;width:100%;box-sizing:border-box;min-width:0}
+.dbg-rail .dbg-segmented-item{flex:1 1 0;justify-content:center;text-align:center;padding:4px 8px}
+.dbg-rail .dbg-dropdown{display:block;width:100%}
+.dbg-rail .dbg-dropdown-trigger{width:100%;min-height:30px;font-size:12px}
+.dbg-rail .dbg-dropdown-menu{min-width:100%;max-width:100%;max-height:280px}
+.dbg-rail .dbg-pill{font-size:11px;padding:1px 8px}
+.dbg-rail .dbg-acct{padding:8px 10px;border-radius:9px}
+.dbg-rail .dbg-acct+.dbg-acct{margin-top:6px}
+.dbg-rail .dbg-acct-name{font-size:12px}
+.dbg-rail .dbg-acct-sub{font-size:11px}
+.dbg-rail .dbg-meter{margin:0 0 10px}
+/* 行式清单：模型勾选与账号列表共用。滚动交给它自己，卡片高度才稳定 */
+.dbg-rail-list{display:flex;flex-direction:column;gap:1px;max-height:238px;overflow:auto;margin:0 -4px;padding:1px 4px}
+.dbg-rail-item{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border-radius:8px;transition:background-color var(--dbg-anim-fast),padding .18s var(--dbg-ease)}
+.dbg-rail-item-name,.dbg-rail-item-sub{transition:font-size .18s var(--dbg-ease),line-height .18s var(--dbg-ease)}
+/* 勾选态：给一个几乎察觉不到的缩放，把"这一行现在被选中了"说清楚 */
+.dbg-rail-item>input[type="checkbox"]{transition:transform .14s var(--dbg-ease)}
+.dbg-rail-item>input[type="checkbox"]:active{transform:scale(0.92)}
+.dbg-rail-item:hover{background:var(--dsw-alias-interactive-bg-hover,light-dark(#2631480f,#ffffff14))}
+.dbg-rail-item.on{background:var(--dsw-alias-interactive-bg-active,light-dark(#2631481a,#ffffff24))}
+.dbg-rail-item-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dbg-rail-item-name{font-size:12.5px;font-weight:550;line-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg-rail-item-sub{font-size:10.5px;line-height:14px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg-rail-item-side{flex:0 0 auto;display:flex;align-items:center;gap:5px}
+.dbg-rail-item .dbg-check{gap:0}
+.dbg-rail-empty{padding:12px 6px;text-align:center;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-size:11.5px;line-height:17px}
+.dbg-rail-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg-rail-foot{display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+.dbg-rail-foot .dbg-note{margin:0;flex:1 1 100%}
+/* 卡片标题右侧的次级信息（当前默认模型之类），窄时自动换到下一行 */
+.dbg-rail-cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.dbg-rail-cardhead h3{margin:0}
+.dbg-rail-cardmeta{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 卡片内的小结行：已选 N/M + 草稿态胶囊。它替代了原来一句长说明，
+   信息密度更高且一眼能看出"改了没保存"。 */
+.dbg-rail-sumbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:6px 0 2px}
+.dbg-rail-count{font-size:11.5px;line-height:16px;color:var(--dsw-alias-label-secondary,light-dark(#61666b,#cfd3d6));font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbg-rail-sumbar .dbg-pill{flex:none}
+
+/*
+ * 用量上限：**每个账号一张小卡**。
+ *
+ * 为什么分组而不是拉一条平铺列表：一个账号常有好几个模型同时触顶，平铺时
+ * 读不出"这是同一个号的几件事"。卡片把账号名做成标题，下面挂它自己的条目。
+ *
+ * 卡片本身不再套一层 .dbg-card —— 那会在一张卡里套一张卡（重边框 + 双份内边距），
+ * 窄栏里特别臃肿。这里只用一条左侧色带 + 轻底色区分账号。
+ */
+.dbg-limit-acct{
+  border-left:2px solid var(--dsw-alias-border-l2,light-dark(#0000001f,#ffffff26));
+  background:var(--dsw-alias-interactive-bg-hover,light-dark(#26314808,#ffffff0a));
+  border-radius:0 9px 9px 0;
+  /*
+   * 内边距只有**一份**（左右 8px），卡头与条目共用它 —— 不再给卡头或
+   * 条目各加一层横向 padding，否则会出现"名字 307 / 条目 314"这种两级缩进，
+   * 左右边界全都不齐（实测过）。
+   */
+  padding:7px 8px 6px;
+  margin:0 0 8px;
+  min-width:0;
+  box-sizing:border-box;
+}
+.dbg-limit-acct:last-child{margin-bottom:0}
+.dbg-limit-acct-head{
+  display:flex;align-items:center;gap:6px;min-width:0;
+  margin:0 0 4px;
+  /* 与下面的清单同宽、同左边界 */
+  padding:0;
+}
+.dbg-limit-acct-name{
+  flex:0 1 auto;min-width:0;
+  font-size:12px;font-weight:650;line-height:17px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dbg-limit-acct-count{
+  flex:none;margin-left:auto;
+  font-size:11px;line-height:16px;
+  color:var(--dsw-alias-label-tertiary,light-dark(#81858c,#adb2b8));
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+/*
+ * 卡片内的清单不再自己滚：整张卡的内容都很短，多一层滚动条反而割裂。
+ *
+ * 同时把条目横向内边距归零：.dbg-rail-item 默认有 7px 左右 padding，
+ * 叠在卡片的 8px 上会让条目的名字比卡头再缩进 7px，而右侧胶囊又比"3 条"
+ * 多缩 7px —— 两列都不在一条竖线上。归零后卡片内所有内容共用同一条基准。
+ */
+.dbg-limit-acct .dbg-rail-list{max-height:none;overflow:visible;margin:0;padding:0}
+.dbg-limit-acct .dbg-rail-item{padding-left:0;padding-right:0}
+
+/* ── 常规档（≥300px，默认停靠 320px）：基线已覆盖，只补列表高度 ── */
+@container dbg-rail (min-width:300px){
+  .dbg-rail-list{max-height:min(46vh,320px)}
+}
+
+/* ── 中档（≥460px，拖宽后的停靠栏 / 中等浮动窗）──
+   纵向留白保持 12/18（与常规档一致），只放大横向与内部间距：档位切换时
+   内容不该上下"抽动"，那是比宽度跳变更刺眼的抖动。 */
+@container dbg-rail (min-width:460px){
+  .dbg-rail-body{padding:12px 16px 18px;gap:12px}
+  .dbg-rail-inner{gap:12px}
+  .dbg-rail{font-size:13px}
+  .dbg-rail .dbg-card{padding:14px 16px;border-radius:14px}
+  .dbg-rail .dbg-card h3{font-size:13px}
+  .dbg-rail .dbg-stat b{font-size:21px}
+  .dbg-rail .dbg-stat span{font-size:12px;line-height:16px}
+  .dbg-rail .dbg-stats{gap:22px}
+  .dbg-rail-item{padding:6px 8px}
+  .dbg-rail-item-name{font-size:13px;line-height:18px}
+  .dbg-rail-item-sub{font-size:11px;line-height:15px}
+  .dbg-rail-list{max-height:min(48vh,360px)}
+  /* 空间够了：按钮不必再铺满整行（极窄档那条 width:100% 不在此档生效） */
+  .dbg-rail-foot .dbg-btn,.dbg-rail .dbg-actions .dbg-btn{width:auto}
+}
+
+/* ── 宽档（≥620px，全屏右栏 / 大浮动窗）──
+   两个约束：内容不拉满（一行 900px 读起来很累），只有**长清单**才双栏。 */
+@container dbg-rail (min-width:620px){
+  .dbg-rail-body{padding:12px 20px 18px;gap:14px}
+  /* 内容跟着居中的最大宽度走；否则 Row 的 space-between 会把 label 和值
+     拉到两端、中间空出一大片。 */
+  .dbg-rail-inner{max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  /* 只有模型勾选清单值得双栏（几十项，一列太长）。账号 / 凭据通常 2–5 行，
+     双栏只会把「名字」和「切换按钮」分到两块、读起来要来回扫。 */
+  .dbg-rail-list.is-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:10px;
+    max-height:min(50vh,420px);
+  }
+  .dbg-rail .dbg-segmented-wrap{width:auto;max-width:420px;min-width:280px}
+  .dbg-rail .dbg-segmented{width:100%}
+  .dbg-rail .dbg-dropdown,.dbg-rail .dbg-input{max-width:420px}
+  .dbg-rail-head{gap:10px}
+  .dbg-rail-title{font-size:14px}
+  .dbg-rail .dbg-dropdown-menu{min-width:0;width:100%;max-width:420px}
+  /*
+   * 宽档里 Row 的 space-between 会把 label 与值拉到卡片两端 —— 中间空出
+   * 一大片，「当前默认」和它的值看着像两件不相关的东西。这里改成一组靠左，
+   * 值与标签之间用固定间距，读起来仍是一句话。
+   */
+  .dbg-rail .dbg-row{justify-content:flex-start}
+  .dbg-rail .dbg-value{flex:0 1 auto;text-align:left;margin-left:2px}
+  .dbg-rail .dbg-row .dbg-value{max-width:100%}
+  /* 搜索框跟随卡片宽度（清单是双栏，框只有半宽会显得断掉） */
+  .dbg-rail .dbg-input{max-width:none}
+}
+
+/* ── 极窄档（<300px，拖到最窄 / 小窗浮动）──
+   只做减法：收横向留白、控件铺满、副标题与说明让位给主值。
+   **纵向留白不动**（仍是 12/18）—— 窄档最不该丢的正是上下呼吸空间。 */
+@container dbg-rail (max-width:299px){
+  .dbg-rail-body{padding:12px 8px 18px;gap:8px}
+  .dbg-rail-inner{gap:8px}
+  .dbg-rail{font-size:12px}
+  .dbg-rail .dbg-card{padding:10px;border-radius:10px}
+  .dbg-rail .dbg-card h3{margin:0 0 8px}
+  .dbg-rail-head{gap:6px}
+  .dbg-rail-title{font-size:12.5px}
+  /* 按钮排两列：一列四个按钮在 240px 下要吃掉 4 行高度，
+     两列两行就够，且每个仍有 ~100px 宽、点得到。 */
+  .dbg-rail .dbg-actions,.dbg-rail-foot{gap:5px}
+  .dbg-rail-foot .dbg-btn,.dbg-rail .dbg-actions .dbg-btn{
+    flex:1 1 calc(50% - 5px);width:auto;min-width:0;text-align:center;
+  }
+  /* 单个按钮（比如「刷新」）独占一行时仍铺满，别缩成一个小方块 */
+  .dbg-rail-foot .dbg-btn:only-child{flex:1 1 100%}
+  /* Row 改成上下两行：label 与值并排时，值只剩几个字符宽 */
+  .dbg-rail .dbg-row{flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding:5px 0}
+  .dbg-rail .dbg-value{text-align:left;width:100%}
+  .dbg-rail .dbg-label{white-space:normal}
+  .dbg-rail .dbg-stats{gap:12px;margin:6px 0 8px}
+  .dbg-rail .dbg-stat{min-width:0;flex:1 1 40%}
+  .dbg-rail .dbg-stat b{font-size:17px}
+  /* 副标题（模型 id / 域名 / 有效期）在最窄档只剩三个省略号，让位 */
+  .dbg-rail-item-sub{display:none}
+  .dbg-rail-item{padding:6px;gap:6px}
+  .dbg-rail-item-name{font-size:12px}
+  .dbg-rail-item-side{gap:4px}
+  .dbg-rail-item-side .dbg-pill{font-size:10.5px;padding:1px 6px}
+  .dbg-rail-list{max-height:min(44vh,260px);margin:0 -2px;padding:1px 2px}
+  .dbg-rail .dbg-pill{font-size:10.5px;padding:1px 6px}
+  .dbg-rail .dbg-segmented-item{padding:4px;font-size:11.5px}
+  .dbg-rail .dbg-dropdown-trigger,.dbg-rail .dbg-input,.dbg-rail .dbg-select{min-height:28px;font-size:11.5px}
+  .dbg-rail .dbg-alert,.dbg-rail .dbg-note{font-size:11px;line-height:16px}
+  .dbg-rail-empty{padding:10px 2px;font-size:11px}
+  .dbg-rail-cardmeta{display:none}
+}
+
+/* ═════════════ 高度档位（右栏也可以被拖矮 / 半屏 / 浮动小窗）═════════════
+ *
+ * 宽度分档解决"横向挤"，高度不够是另一类故障：清单把下面的按钮挤出可视区，
+ * 用户以为"没有保存按钮"。实测过（320px 高、5 个按钮）只有 1 个能滚到 ——
+ * 这就是这一档必须存在的理由。三档与 JS 的 RAIL_HEIGHT_TIERS 同值：
+ *
+ *   short   < 420px  主操作**永远在视口内**：卡片头让位、清单变矮、说明隐去
+ *   normal  ≥ 420px  默认
+ *   tall    ≥ 720px  清单放长，一次看更多
+ *
+ * ## 矮面板的关键做法：让页面自己排成"头 / 可滚 / 操作"三段
+ *
+ * 只把清单压矮是不够的 —— 摘要 + 统计 + 说明叠起来仍然会把操作推出去。所以
+ * 短档把操作条做成粘性：滚动时贴在容器底部，正常高度下仍在卡片原位。
+ */
+@container dbg-rail (max-height:419px){
+  /* 矮面板：先把纵向留白收紧（横向不动），再压清单 */
+  .dbg-rail-body{padding:8px 12px 12px;gap:6px}
+  .dbg-rail-inner{gap:6px}
+  .dbg-rail .dbg-card{padding:9px 10px;border-radius:10px}
+  .dbg-rail .dbg-card h3{margin:0 0 6px}
+  .dbg-rail .dbg-stats{margin:4px 0 6px;gap:12px}
+  .dbg-rail .dbg-stat b{font-size:16px}
+  .dbg-rail .dbg-row{min-height:0;padding:4px 0}
+  .dbg-rail .dbg-note{margin:4px 0 0}
+  /* 清单是吃掉高度的大头：给它一个随容器收缩的上限 */
+  .dbg-rail-list{max-height:min(34%, 160px)}
+  .dbg-rail-empty{padding:8px 4px}
+}
+@container dbg-rail (min-height:720px){
+  /* 高面板：清单可以长一些，一次看更多；卡片间距也舒展一点 */
+  .dbg-rail-list{max-height:min(52vh,460px)}
+  .dbg-rail .dbg-card+.dbg-card{margin-top:2px}
+}
+
+/* 矮 + 窄同时成立时（小浮动窗），按钮两列的规则已经够用，这里只补一条：
+   标题行让位给页签 —— 否则两行头把本就不高的可视区吃掉一截。 */
+@container dbg-rail (max-height:340px){
+  .dbg-rail-head{display:none}
+}

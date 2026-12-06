@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "running": true,
+  "at": "2026-12-05T19:06:45.693Z",
+  "baseUrl": "http://127.0.0.1:7865",
+  "basePort": "7865",
+  "exe": "<网关目录>\\bin\\wb2api-panel.exe",
+  "root": "<网关目录>",
+  "stopMarker": false,
+  "ready": {
+    "ready": true,
+    "service": "workbuddy2api"
+  }
+}

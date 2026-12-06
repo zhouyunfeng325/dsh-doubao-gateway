@@ -1,0 +1,189 @@
+{
+  "ok": true,
+  "running": true,
+  "at": "2026-12-05T19:06:45.670Z",
+  "baseUrl": "http://127.0.0.1:7865",
+  "panelUrl": "http://127.0.0.1:7865/panel/#/accounts",
+  "keySource": "gateway-config",
+  "schedule": {
+    "providerCheckinEnabled": true,
+    "providerCheckinHours": [
+      9,
+      21
+    ],
+    "includeDisabledInTasks": false,
+    "balanceRefreshEnabled": true,
+    "balanceRefreshMinutes": 5,
+    "keepaliveEnabled": true,
+    "keepaliveHours": [
+      22
+    ]
+  },
+  "taskCenterUrl": "https://www.doubao.com/pc/agent-explore?enter_method=fixed_entry",
+  "gateway": {
+    "version": "1.16.0",
+    "routingOff": false,
+    "uptimeSec": 5115,
+    "redisMode": "noop",
+    "healthy": 0,
+    "total": 0,
+    "cooling": 0,
+    "disabled": 0,
+    "stickySessions": 0,
+    "proxyWarnings": {
+      "down": 0,
+      "expired": 0,
+      "expiring": 0,
+      "waiting": 0,
+      "blocked": 0
+    }
+  },
+  "usage": {
+    "requests": null,
+    "tokens": null,
+    "credits": null
+  },
+  "accounts": [
+    {
+      "id": "pa_000000000000000000000002",
+      "name": "示例账号一 138******00",
+      "target": "doubaowork:cn",
+      "disabled": false,
+      "paused": false,
+      "inFlight": 0,
+      "priority": 0,
+      "livenessModel": "",
+      "blockedModels": [],
+      "groups": [],
+      "balance": 5000,
+      "balanceTotal": null,
+      "balanceUnit": "额度",
+      "balanceAt": "2026-12-04T17:51:25.6533847+08:00",
+      "packages": [
+        {
+          "name": "活动赠送额度（剩 5000）",
+          "total": 5000,
+          "used": 0,
+          "expiresAt": "2026-12-05T02:31:16.972+08:00"
+        }
+      ],
+      "sessionExpiresAt": "2026-12-25T14:06:18+08:00",
+      "liveness": {
+        "ok": true,
+        "at": "2026-12-04T16:01:31.9143477+08:00",
+        "status": 200,
+        "ttfbMs": 4470
+      },
+      "checkin": {
+        "date": "2026-12-06",
+        "status": "completed",
+        "reward": 200,
+        "message": "累计签到已达 30 天活动上限，本活动不再发放"
+      },
+      "identity": {
+        "uidShort": "a1b2c3",
+        "sessionPrefix": "aa11bb22",
+        "nameMatchesIdentity": false
+      }
+    },
+    {
+      "id": "pa_000000000000000000000001",
+      "name": "示例账号二 139******00",
+      "target": "doubaowork:cn",
+      "disabled": false,
+      "paused": false,
+      "inFlight": 0,
+      "priority": 0,
+      "livenessModel": "",
+      "blockedModels": [],
+      "groups": [],
+      "balance": 1186,
+      "balanceTotal": null,
+      "balanceUnit": "额度",
+      "balanceAt": "2026-12-04T17:51:26.2185297+08:00",
+      "packages": [
+        {
+          "name": "活动赠送额度（剩 1186）",
+          "total": 1200,
+          "used": 14,
+          "expiresAt": "2026-12-30T20:12:16.42+08:00"
+        }
+      ],
+      "sessionExpiresAt": "2026-12-30T21:19:44+08:00",
+      "liveness": {
+        "ok": true,
+        "at": "2026-12-04T01:13:51.485453+08:00",
+        "status": 200,
+        "ttfbMs": 5108
+      },
+      "checkin": {
+        "date": "2026-12-06",
+        "status": "failed",
+        "reward": 200,
+        "message": "上游拒绝领取（biz_error 3 领取结果确认中，请稍后重试），下个重试窗口自动再试"
+      },
+      "identity": {
+        "uidShort": "5fa8d1",
+        "sessionPrefix": "cc33dd44",
+        "nameMatchesIdentity": false
+      }
+    }
+  ],
+  "startupCheckin": {
+    "key": "1.16.0@2026-12-05T17:41",
+    "reason": "start",
+    "at": "2026-12-05T17:41:30.825Z",
+    "finishedAt": "2026-12-05T17:41:33.387Z",
+    "ms": 2562,
+    "attempts": 1,
+    "verified": true,
+    "summary": {
+      "total": 2,
+      "confirmed": 0,
+      "pending": 0,
+      "completed": 1,
+      "failed": 0
+    },
+    "rows": [
+      {
+        "id": "pa_000000000000000000000002",
+        "name": "示例账号一 138******00",
+        "ok": true,
+        "checkedInToday": false,
+        "claimed": false,
+        "pending": false,
+        "completed": true,
+        "continuousDays": 0,
+        "totalDays": 32,
+        "reward": 200,
+        "lastCheckinDate": "2026-12-04",
+        "message": "累计签到已达 30 天活动上限，本活动不再发放",
+        "error": ""
+      },
+      {
+        "id": "pa_000000000000000000000001",
+        "name": "示例账号二 139******00",
+        "ok": true,
+        "checkedInToday": false,
+        "claimed": true,
+        "pending": false,
+        "completed": false,
+        "continuousDays": 0,
+        "totalDays": 3,
+        "reward": 200,
+        "lastCheckinDate": "2026-12-04",
+        "message": "上游拒绝领取（biz_error 3 领取结果确认中，请稍后重试），下个重试窗口自动再试",
+        "error": ""
+      }
+    ],
+    "note": "全部号今日已签到",
+    "debug": {
+      "started": true,
+      "ticks": 1737,
+      "lastTickAt": "2026-12-05T19:06:45.313Z",
+      "lastKey": "1.16.0@2026-12-05T17:41",
+      "lastError": "",
+      "statePath": "<DSH_HOME>\\doubao-gateway-startup-checkin.json"
+    }
+  }
+}

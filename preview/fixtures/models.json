@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "count": 14,
+  "warnings": [],
+  "models": [
+    {
+      "context_length": 256000,
+      "id": "doubaowork:cn:auto",
+      "name": "自动",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 256000,
+      "id": "doubaowork:cn:doubao-2.1-lite",
+      "name": "豆包 2.1 Lite",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 256000,
+      "id": "doubaowork:cn:doubao-2.1-pro",
+      "name": "豆包 2.1 Pro",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:glm-5.4",
+      "name": "GLM 5.4",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:glm-5.3",
+      "name": "GLM 5.3",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:qwen4-max",
+      "name": "Qwen 4 Max",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:qwen3.8-max",
+      "name": "Qwen 3.8 Max",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:qwen3.8-flash",
+      "name": "Qwen 3.8 Flash",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro 高速",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    },
+    {
+      "context_length": 300000,
+      "id": "doubaowork:cn:kimi-k3",
+      "name": "Kimi K3",
+      "object": "model",
+      "owned_by": "doubaowork",
+      "supports_tool_call": false,
+      "target": "doubaowork:cn",
+      "validated": false
+    }
+  ]
+}

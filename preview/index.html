@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>dsh-doubao-gateway 面板预览</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* 预览壳：模拟 DSH 设置页里的一块内容区（宽 760，居中，纸白底） */
+    html, body { margin: 0; padding: 0; background: #f6f7f9; color: #0f1115; }
+    body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+    #shell { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
+    /* 右栏那套：面板自己吃满 320×900（它靠 height:100% 撑开，所以父级高度必须确定）；
+       boot 行挪到面板外面，否则一排 flex 会把面板挤成零宽。 */
+    #shell.rail { max-width: 320px; padding: 0; height: 900px; display: block; position: relative; }
+    #shell.rail > #root { height: 900px; }
+    #shell.rail > #boot { position: absolute; left: 336px; top: 0; width: 320px; }
+    /* 控制卡 + 面板 iframe：模拟 DSH 设置页里那块内容区（≈980 宽、900 高），
+       iframe 靠 flex:1 吃满剩余高度，所以父级高度必须是确定的。 */
+    #shell.card { max-width: 1000px; padding: 14px 16px; height: 900px; display: flex; flex-direction: column; }
+    #shell.card > #boot { flex: none; }
+    #shell.card > #root { flex: 1 1 auto; min-height: 0; }
+    #boot { font-size: 12px; color: #61666b; padding: 8px 2px; }
+    #boot.err { color: #a40e26; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div id="shell"><div id="boot">正在装载面板…</div><div id="root"></div></div>
+  <script type="module" src="./main.jsx"></script>
+</body>
+</html>

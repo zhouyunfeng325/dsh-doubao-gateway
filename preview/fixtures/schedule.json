@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "path": "config.json",
+  "schedule": {
+    "providerCheckinEnabled": true,
+    "providerCheckinHours": [
+      9,
+      21
+    ],
+    "includeDisabledInTasks": false,
+    "balanceRefreshEnabled": true,
+    "balanceRefreshMinutes": 5,
+    "keepaliveEnabled": true,
+    "keepaliveHours": [
+      22
+    ]
+  }
+}
